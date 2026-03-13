@@ -8,6 +8,11 @@ log() {
     echo "[$TIMESTAMP] $*" >> "$LOG"
 }
 
+# Only run while Claude Code is active
+if ! pgrep -x "claude" > /dev/null; then
+    exit 0
+fi
+
 # Check SSH agent is available
 if ! ssh-add -l &>/dev/null; then
     log "SSH agent not available or no keys loaded — skipping"

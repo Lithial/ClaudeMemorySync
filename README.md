@@ -6,7 +6,7 @@ A macOS background daemon that keeps Claude Code's per-project memory directorie
 
 Claude Code writes AI memory files to `~/.claude/projects/*/memory/`. If a memory directory is a git repo, this tool periodically fetches from its remote and pulls any new commits. It runs every 5 minutes via `launchd` and starts automatically at login.
 
-Only memory directories that are already git repos with a configured remote are touched — everything else is ignored.
+Only memory directories that are already git repos with a configured remote are touched — everything else is ignored. Sync is skipped entirely if Claude Code is not running.
 
 ## Requirements
 
